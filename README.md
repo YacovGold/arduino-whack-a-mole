@@ -1,57 +1,28 @@
-# WhackAMole-Arduino
+# Arduino Whack-a-Mole
 
-[![Demo](https://ams03pap003files.storage.live.com/y4mg7wD8V9B4y-MyM58EgK1lM-_nhOgAVXIMKCy-DLZqa7Fsu76S2VWHipFDJRez-Vb7aPufihlCYYMVUK-csqMgSPfKHWIa1IDdhwh31jbGsrirPlK8SVaHHHhMsK39iRX6n4KwcLstU9SGdw8vxLdZ3PW1gQUTTROJ_G0K0LfrlvkxdR5MDmVNhiqzcNky9Ls?width=260&height=255&cropmode=none)](https://1drv.ms/v/s!Ag8izxa0g_0ejuVlnq-aTF7WtSzK8Q?e=rQvBfL "Demo")
+A college embedded-systems project that turns Whack-a-Mole into a playable Arduino prototype.
 
-Install [PlatformIO](https://platformio.org/platformio-ide) extenssion in vscode
+<a href="https://youtu.be/thHhsyNA35w">
+  <img src="assets/demo-video-thumbnail.png" alt="Demo preview" width="320" />
+</a>
 
-Then configure the 'board_config.h' file with the correct pins
+This project combines Arduino hardware and embedded C++ to create a physical reaction game. LEDs light up at random, the player must press the matching colored button in time, and the firmware tracks score, level progression, and difficulty changes.
 
-You can also config in the file 'game_config.h' the game options:
+It uses an Arduino Nano, multiple LEDs and push buttons, and a configurable firmware structure built with PlatformIO.
 
-`INIT_LED_SHOW_DURATION_MS`
+For setup, wiring, and build instructions, see [TECHNICAL.md](TECHNICAL.md).
 
-Setup: Time light shows per millisecond. Example: 1000 = 1 second. 
+## What This Demonstrates
 
-`INIT_WAIT_BEFORE_NEW_LED_MS`
+- Hardware-software integration in a real physical prototype
+- Embedded C++ game logic and state handling
+- A state-based game loop with timed event handling
+- Configurable firmware structure for board pins and gameplay tuning
 
-Setup: Time between lights displayed. 
+## Technical Challenges Solved
 
-`MIN_LED_SHOW_DURATION_MS`
-
-As the levels get harder, the light show duration (LEDs) will show less and less time but won’t go below this value.
-
-`MAX_WAIT_BEFORE_NEW_LED_MS`
-
-As the levels get harder, the time in between light displays will get higher before another light shows, it’ll take more time until the next light shows but won’t go over this value.
-
-
-
-`SCORE_NEEDED_TO_LEVEL_UP`
-
-Every time the score goes up by this amount of points, the player goes to a harder level.
-Example: if you set this to 10, when the score gets to 10 the player will level up. When the player gets to 20 he will level up, and 30, 40 etc.
-
-
-`SCORE_INCREMENT_PER_RIGHT_CLICK`
-
-A “right” click is when the player clicks on the appropriate button meaning the same color as the LED display. Every “right” click will increase the score by this value.
-
-
-`SCORE_DECREMENT_PER_WRONG_CLICK`
-
-A “wrong” click is when the player clicks on the inappropriate button meaning not the same color as the LED display. Every “wrong” click will decrease the score by this value.
-
-
-`MAKE_HARDER_FACTOR`
-
-The higher the value, the harder and faster the lights will display.
-
-Each higher level, the time decreases but will never go under this value `MIN_LED_SHOW_DURATION_MS`
-
-And will not go over this value `INIT_WAIT_BEFORE_NEW_LED_MS`
-
-
-`BLINK_DURATION_MS`
-
-When leveling up or when starting, the LEDs will blink in this duration
-
+- Managing game state across score, level, LED status, and button state.
+- Coordinating multiple timed behaviors inside the game loop.
+- Detecting single button clicks without repeatedly scoring while a button is held down.
+- Scaling difficulty over time while keeping the behavior configurable.
+- Separating board configuration, gameplay configuration, state, and game logic into different source files.
